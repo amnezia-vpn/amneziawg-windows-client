@@ -517,6 +517,8 @@ func (pv *peerView) widgetsLines() []widgetsLine {
 	return pv.lines
 }
 
+const maxAllowedIPsShown = 20
+
 func (pv *peerView) apply(c *conf.Peer) {
 	if IsAdmin {
 		pv.publicKey.show(c.PublicKey.String())
@@ -530,12 +532,21 @@ func (pv *peerView) apply(c *conf.Peer) {
 		pv.presharedKey.hide()
 	}
 
-	if len(c.AllowedIPs) > 0 {
-		addrStrings := make([]string, len(c.AllowedIPs))
-		for i, address := range c.AllowedIPs {
+	if n := len(c.AllowedIPs); n > 0 {
+		shown := n
+		if shown > maxAllowedIPsShown {
+			shown = maxAllowedIPsShown
+		}
+		addrStrings := make([]string, shown)
+		for i, address := range c.AllowedIPs[:shown] {
 			addrStrings[i] = address.String()
 		}
-		pv.allowedIPs.show(strings.Join(addrStrings[:], l18n.EnumerationSeparator()))
+		text := strings.Join(addrStrings, l18n.EnumerationSeparator())
+		if n > shown {
+			remaining := n - shown
+			text += l18n.EnumerationSeparator() + l18n.Sprintf("and %d more", remaining)
+		}
+		pv.allowedIPs.show(text)
 	} else {
 		pv.allowedIPs.hide()
 	}
