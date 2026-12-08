@@ -800,6 +800,23 @@
             "fuzzy": true
         },
         {
+            "id": "and {Remaining} more",
+            "message": "and {Remaining} more",
+            "translation": "and {Remaining} more",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                "id": "Remaining",
+                "string": "%[1]d",
+                "type": "int",
+                "underlyingType": "int",
+                "argNum": 1,
+                "expr": "remaining"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "{String} received, {String_1} sent",
             "message": "{String} received, {String_1} sent",
             "translation": "{String} received, {String_1} sent",
