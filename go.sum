@@ -1,5 +1,5 @@
-github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20260814 h1:l2AhBD+sFycU8Im81n/bZORMxW7fWtlZJEuJ4Hh0+z0=
-github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20260814/go.mod h1:YoPc6qcOZqD7TXZ1xpedD8Sx3aSKsxN05ZqEFmXDNHk=
+github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20261221 h1:ygP3etAi7dkBKa12PG3Ih4YPxG+BQOoMBFWB5629u+4=
+github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20261221/go.mod h1:YoPc6qcOZqD7TXZ1xpedD8Sx3aSKsxN05ZqEFmXDNHk=
 github.com/amnezia-vpn/amneziawg-windows/v3 v3.1.20260814 h1:R5J1awr5at7/4kHFPZaN0zeLKW1/zR/E37lhMgnsyD0=
 github.com/amnezia-vpn/amneziawg-windows/v3 v3.1.20260814/go.mod h1:ocoNVSEDXeB043g3sX+pBxG2CB+LN0WZdw9FGrQK5H4=
 github.com/google/btree v1.1.3 h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=

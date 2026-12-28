@@ -491,6 +491,21 @@
             "fuzzy": true
         },
         {
+            "id": "Expected a 32-byte key in standard Base64",
+            "message": "Expected a 32-byte key in standard Base64",
+            "translation": "Expected a 32-byte key in standard Base64"
+        },
+        {
+            "id": "Expected a 32-byte key in hexadecimal",
+            "message": "Expected a 32-byte key in hexadecimal",
+            "translation": "Expected a 32-byte key in hexadecimal"
+        },
+        {
+            "id": "Expected up to 64 bytes in hexadecimal pairs",
+            "message": "Expected up to 64 bytes in hexadecimal pairs",
+            "translation": "Expected up to 64 bytes in hexadecimal pairs"
+        },
+        {
             "id": "Number must be a number between 0 and 2^64-1: {Err}",
             "message": "Number must be a number between 0 and 2^64-1: {Err}",
             "translation": "Number must be a number between 0 and 2^64-1: {Err}",
@@ -576,6 +591,11 @@
             "translation": "All peers must have public keys",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Duplicate peer public key",
+            "message": "Duplicate peer public key",
+            "translation": "Duplicate peer public key"
         },
         {
             "id": "Error in getting configuration",
@@ -756,6 +776,31 @@
             "translation": "Preshared key:",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Relay:",
+            "message": "Relay:",
+            "translation": "Relay:"
+        },
+        {
+            "id": "Relay path:",
+            "message": "Relay path:",
+            "translation": "Relay path:"
+        },
+        {
+            "id": "Enabled",
+            "message": "Enabled",
+            "translation": "Enabled"
+        },
+        {
+            "id": "Inactive until you add a relay key",
+            "message": "Inactive until you add a relay key",
+            "translation": "Inactive until you add a relay key"
+        },
+        {
+            "id": "Inactive until you add a relay path",
+            "message": "Inactive until you add a relay path",
+            "translation": "Inactive until you add a relay path"
         },
         {
             "id": "Allowed IPs:",
