@@ -492,6 +492,21 @@
             "translatorComment": "Copied from source."
         },
         {
+            "id": "Expected a 32-byte key in standard Base64",
+            "message": "Expected a 32-byte key in standard Base64",
+            "translation": "Укажите 32-байтный ключ в стандартной кодировке Base64"
+        },
+        {
+            "id": "Expected a 32-byte key in hexadecimal",
+            "message": "Expected a 32-byte key in hexadecimal",
+            "translation": "Укажите 32-байтный ключ в шестнадцатеричном формате"
+        },
+        {
+            "id": "Expected up to 64 bytes in hexadecimal pairs",
+            "message": "Expected up to 64 bytes in hexadecimal pairs",
+            "translation": "Укажите не более 64 байт парами шестнадцатеричных цифр"
+        },
+        {
             "id": "Number must be a number between 0 and 2^64-1: {Err}",
             "message": "Number must be a number between 0 and 2^64-1: {Err}",
             "translation": "Число должно быть между 0 и 2^64-1: {Err}",
@@ -566,6 +581,11 @@
             "message": "All peers must have public keys",
             "translation": "Все пиры должны иметь публичные ключи",
             "translatorComment": "Copied from source."
+        },
+        {
+            "id": "Duplicate peer public key",
+            "message": "Duplicate peer public key",
+            "translation": "Повторяющийся публичный ключ пира"
         },
         {
             "id": "Error in getting configuration",
@@ -742,6 +762,31 @@
             "message": "Preshared key:",
             "translation": "Общий ключ:",
             "translatorComment": "Copied from source."
+        },
+        {
+            "id": "Relay:",
+            "message": "Relay:",
+            "translation": "Ретрансляция:"
+        },
+        {
+            "id": "Relay path:",
+            "message": "Relay path:",
+            "translation": "Путь ретрансляции:"
+        },
+        {
+            "id": "Enabled",
+            "message": "Enabled",
+            "translation": "Включена"
+        },
+        {
+            "id": "Inactive until you add a relay key",
+            "message": "Inactive until you add a relay key",
+            "translation": "Неактивна, пока не задан ключ ретрансляции"
+        },
+        {
+            "id": "Inactive until you add a relay path",
+            "message": "Inactive until you add a relay path",
+            "translation": "Неактивна, пока не задан путь ретрансляции"
         },
         {
             "id": "Allowed IPs:",

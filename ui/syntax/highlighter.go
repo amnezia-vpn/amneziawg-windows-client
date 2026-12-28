@@ -146,6 +146,18 @@ func (s stringSpan) isValidKey() bool {
 	return false
 }
 
+func (s stringSpan) isValidRelayPath() bool {
+	if s.len > 2*device.RelayPathMax || s.len%2 != 0 {
+		return false
+	}
+	for i := 0; i < s.len; i++ {
+		if !isHexadecimal(*s.at(i)) {
+			return false
+		}
+	}
+	return true
+}
+
 func (s stringSpan) isValidHostname() bool {
 	numDigit := 0
 	numEntity := s.len
@@ -459,6 +471,8 @@ const (
 	fieldPeerSection
 	fieldPublicKey
 	fieldPresharedKey
+	fieldRelayKey
+	fieldRelayPath
 	fieldAllowedIPs
 	fieldEndpoint
 	fieldPersistentKeepalive
@@ -493,6 +507,10 @@ func (s stringSpan) field() field {
 		return fieldPublicKey
 	case s.isCaselessSame("PresharedKey"):
 		return fieldPresharedKey
+	case s.isCaselessSame("RelayKey"):
+		return fieldRelayKey
+	case s.isCaselessSame("RelayPath"):
+		return fieldRelayPath
 	case s.isCaselessSame("AllowedIPs"):
 		return fieldAllowedIPs
 	case s.isCaselessSame("Endpoint"):
@@ -648,8 +666,10 @@ func (hsa *highlightSpanArray) highlightValue(parent, s stringSpan, section fiel
 		hsa.append(parent.s, s, validateHighlight(s.isValidKey(), highlightPrivateKey))
 	case fieldPublicKey:
 		hsa.append(parent.s, s, validateHighlight(s.isValidKey(), highlightPublicKey))
-	case fieldPresharedKey:
+	case fieldPresharedKey, fieldRelayKey:
 		hsa.append(parent.s, s, validateHighlight(s.isValidKey(), highlightPresharedKey))
+	case fieldRelayPath:
+		hsa.append(parent.s, s, validateHighlight(s.isValidRelayPath(), highlightHost))
 	case fieldMTU:
 		hsa.append(parent.s, s, validateHighlight(s.isValidMTU(), highlightMTU))
 	case fieldTable:
@@ -755,7 +775,7 @@ func highlightConfig(config string) []highlightSpan {
 				currentSpan.len = lenAtLastSpace
 				ret.append(s.s, currentSpan, highlightError)
 			} else if state == onValue {
-				if currentSpan.len != 0 {
+				if currentSpan.len != 0 || currentField == fieldRelayPath {
 					ret.append(s.s, stringSpan{s.at(equalsLocation), 1}, highlightDelimiter)
 					currentSpan.len = lenAtLastSpace
 					ret.highlightValue(s, currentSpan, currentField)
@@ -800,6 +820,7 @@ func highlightConfig(config string) []highlightSpan {
 			}
 			equalsLocation = i
 			currentSpan = stringSpan{s.at(i + 1), 0}
+			lenAtLastSpace = 0
 			state = onValue
 		} else {
 			if state == onNone {

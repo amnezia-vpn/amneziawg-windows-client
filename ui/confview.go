@@ -68,6 +68,8 @@ type interfaceView struct {
 type peerView struct {
 	publicKey           *labelTextLine
 	presharedKey        *labelTextLine
+	relay               *labelTextLine
+	relayPath           *labelTextLine
 	allowedIPs          *labelTextLine
 	endpoint            *labelTextLine
 	persistentKeepalive *labelTextLine
@@ -352,6 +354,8 @@ func newPeerView(parent walk.Container) (*peerView, error) {
 	items := []labelTextLineItem{
 		{l18n.Sprintf("Public key:"), &pv.publicKey},
 		{l18n.Sprintf("Preshared key:"), &pv.presharedKey},
+		{l18n.Sprintf("Relay:"), &pv.relay},
+		{l18n.Sprintf("Relay path:"), &pv.relayPath},
 		{l18n.Sprintf("Allowed IPs:"), &pv.allowedIPs},
 		{l18n.Sprintf("Endpoint:"), &pv.endpoint},
 		{l18n.Sprintf("Persistent keepalive:"), &pv.persistentKeepalive},
@@ -517,6 +521,27 @@ func (pv *peerView) widgetsLines() []widgetsLine {
 	return pv.lines
 }
 
+func relayDetails(c *conf.Peer) (status, path string) {
+	// Older versions of the Windows library do not expose relay settings.
+	type relayPeer interface {
+		RelayInfo() (hasKey bool, path string)
+	}
+	peer, ok := any(c).(relayPeer)
+	if !IsAdmin || !ok {
+		return "", ""
+	}
+	hasKey, path := peer.RelayInfo()
+	switch {
+	case hasKey && path != "":
+		status = l18n.Sprintf("Enabled")
+	case hasKey:
+		status = l18n.Sprintf("Inactive until you add a relay path")
+	case path != "":
+		status = l18n.Sprintf("Inactive until you add a relay key")
+	}
+	return status, path
+}
+
 func (pv *peerView) apply(c *conf.Peer) {
 	if IsAdmin {
 		pv.publicKey.show(c.PublicKey.String())
@@ -528,6 +553,18 @@ func (pv *peerView) apply(c *conf.Peer) {
 		pv.presharedKey.show(l18n.Sprintf("enabled"))
 	} else {
 		pv.presharedKey.hide()
+	}
+
+	relayStatus, relayPath := relayDetails(c)
+	if relayStatus != "" {
+		pv.relay.show(relayStatus)
+	} else {
+		pv.relay.hide()
+	}
+	if relayPath != "" {
+		pv.relayPath.show(relayPath)
+	} else {
+		pv.relayPath.hide()
 	}
 
 	if len(c.AllowedIPs) > 0 {

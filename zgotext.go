@@ -368,9 +368,19 @@ var messageKeyToIndex = map[string]int{
 	"s1=%d":                             262,
 	"s2=%d":                             263,
 	"tx_bytes=%d":                       272,
+
+	"Relay:":      303,
+	"Enabled":     304,
+	"Relay path:": 305,
+	"Expected up to 64 bytes in hexadecimal pairs": 306,
+	"Expected a 32-byte key in standard Base64":    307,
+	"Expected a 32-byte key in hexadecimal":        308,
+	"Duplicate peer public key":                    309,
+	"Inactive until you add a relay key":           310,
+	"Inactive until you add a relay path":          311,
 }
 
-var caIndex = []uint32{ // 304 elements
+var caIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x00000042, 0x00000056,
 	0x00000071, 0x000000b0, 0x000000f5, 0x0000012c,
@@ -457,7 +467,10 @@ var caIndex = []uint32{ // 304 elements
 	0x00001547, 0x00001547, 0x00001547, 0x00001547,
 	0x00001547, 0x00001547, 0x00001547, 0x00001547,
 	0x00001547, 0x00001547, 0x00001547, 0x00001547,
-} // Size: 1240 bytes
+	0x00001547, 0x00001547, 0x00001547, 0x00001547,
+	0x00001547, 0x00001547, 0x00001547, 0x00001547,
+	0x00001547,
+} // Size: 1276 bytes
 
 const caData string = "" + // Size: 5447 bytes
 	"\x02Error\x02(sense argument): eleva i instala el servei d'administrador" +
@@ -547,7 +560,7 @@ const caData string = "" + // Size: 5447 bytes
 	" d'interfície\x02La versió del protocol ha de ser 1\x02La clau no és vàl" +
 	"ida per la secció de parell"
 
-var csIndex = []uint32{ // 304 elements
+var csIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x0000004f, 0x00000069,
 	0x0000008a, 0x000000bd, 0x00000106, 0x00000138,
@@ -634,7 +647,10 @@ var csIndex = []uint32{ // 304 elements
 	0x00001610, 0x00001610, 0x00001610, 0x00001610,
 	0x00001610, 0x00001610, 0x00001610, 0x00001610,
 	0x00001610, 0x00001610, 0x00001610, 0x00001610,
-} // Size: 1240 bytes
+	0x00001610, 0x00001610, 0x00001610, 0x00001610,
+	0x00001610, 0x00001610, 0x00001610, 0x00001610,
+	0x00001610,
+} // Size: 1276 bytes
 
 const csData string = "" + // Size: 5648 bytes
 	"\x02Chyba\x02(žádný argument): Zvýšit oprávnění a instalovat službu sprá" +
@@ -727,7 +743,7 @@ const csData string = "" + // Size: 5648 bytes
 	"ozhraní\x02Verze protokolu musí být 1\x02Neplatný klíč v sekci peer\x02&" +
 	"O aplikaci AmneziaWG…"
 
-var deIndex = []uint32{ // 304 elements
+var deIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000059, 0x00000074,
 	0x0000008b, 0x000000e1, 0x00000137, 0x0000016b,
@@ -814,7 +830,10 @@ var deIndex = []uint32{ // 304 elements
 	0x00001693, 0x00001693, 0x00001693, 0x00001693,
 	0x00001693, 0x00001693, 0x00001693, 0x00001693,
 	0x00001693, 0x00001693, 0x00001693, 0x00001693,
-} // Size: 1240 bytes
+	0x00001693, 0x00001693, 0x00001693, 0x00001693,
+	0x00001693, 0x00001693, 0x00001693, 0x00001693,
+	0x00001693,
+} // Size: 1276 bytes
 
 const deData string = "" + // Size: 5779 bytes
 	"\x02Fehler\x02(kein Argument): Als Administrator ausführen und den Manag" +
@@ -909,7 +928,7 @@ const deData string = "" + // Size: 5779 bytes
 	"ltiger Eintrag im Abschnitt [interface]\x02Die Protokollversion muss 1 s" +
 	"ein\x02Ungültiger Eintrag im Abschnitt [peer]\x02&Über AmneziaWG…"
 
-var enIndex = []uint32{ // 304 elements
+var enIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x00000039, 0x0000004f,
 	0x00000064, 0x000000aa, 0x000000e9, 0x00000115,
@@ -996,9 +1015,12 @@ var enIndex = []uint32{ // 304 elements
 	0x00002230, 0x0000224f, 0x0000226d, 0x000022d4,
 	0x000022db, 0x000022df, 0x00002446, 0x0000248d,
 	0x000024ca, 0x000024f9, 0x0000251b, 0x00002529,
-} // Size: 1240 bytes
+	0x00002530, 0x00002538, 0x00002544, 0x00002571,
+	0x0000259b, 0x000025c1, 0x000025db, 0x000025fe,
+	0x00002622,
+} // Size: 1276 bytes
 
-const enData string = "" + // Size: 9513 bytes
+const enData string = "" + // Size: 9762 bytes
 	"\x02Error\x02(no argument): elevate and install manager service\x02Usage" +
 	": %[1]s [\x0a%[2]s]\x02Command Line Options\x02Unable to determine wheth" +
 	"er the process is running under WOW64: %[1]v\x02You must use the native " +
@@ -1148,9 +1170,13 @@ const enData string = "" + // Size: 9513 bytes
 	"\x02Ensure that you obtained the configuration file from a trusted sourc" +
 	"e.\x02Official Amnezia services are available only at amnezia.org.\x02Pl" +
 	"ease ask the system administrator to update.\x02Status: Waiting for admi" +
-	"nistrator\x02Invalid %[1]s"
+	"nistrator\x02Invalid %[1]s\x02Relay:\x02Enabled\x02Relay path:\x02Expect" +
+	"ed up to 64 bytes in hexadecimal pairs\x02Expected a 32-byte key in stan" +
+	"dard Base64\x02Expected a 32-byte key in hexadecimal\x02Duplicate peer p" +
+	"ublic key\x02Inactive until you add a relay key\x02Inactive until you ad" +
+	"d a relay path"
 
-var es_ESIndex = []uint32{ // 304 elements
+var es_ESIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x00000044, 0x00000058,
 	0x00000077, 0x000000c5, 0x000000ff, 0x00000137,
@@ -1237,7 +1263,10 @@ var es_ESIndex = []uint32{ // 304 elements
 	0x00001641, 0x00001641, 0x00001641, 0x00001641,
 	0x00001641, 0x00001641, 0x00001641, 0x00001641,
 	0x00001641, 0x00001641, 0x00001641, 0x00001641,
-} // Size: 1240 bytes
+	0x00001641, 0x00001641, 0x00001641, 0x00001641,
+	0x00001641, 0x00001641, 0x00001641, 0x00001641,
+	0x00001641,
+} // Size: 1276 bytes
 
 const es_ESData string = "" + // Size: 5697 bytes
 	"\x02Error\x02(sin argumento): eleve e instale el servicio de administrad" +
@@ -1330,7 +1359,7 @@ const es_ESData string = "" + // Size: 5697 bytes
 	"ección de interfaz\x02La versión del protocolo debe ser 1\x02La clave no" +
 	" es válida para la sección de par\x02&Acerca de AmneziaWG…"
 
-var etIndex = []uint32{ // 304 elements
+var etIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000005, 0x0000003c, 0x00000055,
 	0x00000066, 0x000000ae, 0x000000eb, 0x0000011a,
@@ -1417,7 +1446,10 @@ var etIndex = []uint32{ // 304 elements
 	0x00001412, 0x00001412, 0x00001412, 0x00001412,
 	0x00001412, 0x00001412, 0x00001412, 0x00001412,
 	0x00001412, 0x00001412, 0x00001412, 0x00001412,
-} // Size: 1240 bytes
+	0x00001412, 0x00001412, 0x00001412, 0x00001412,
+	0x00001412, 0x00001412, 0x00001412, 0x00001412,
+	0x00001412,
+} // Size: 1276 bytes
 
 const etData string = "" + // Size: 5138 bytes
 	"\x02Viga\x02(tühi muutuja): paigalda haldusteenus ülemõigustega\x02Kasut" +
@@ -1503,7 +1535,7 @@ const etData string = "" + // Size: 5138 bytes
 	"obimatu võti liidese lõigus\x02Protokolli versioon peab olema 1\x02Sobim" +
 	"atu võti partneri lõigus\x02&AmneziaWG'ist…"
 
-var faIndex = []uint32{ // 304 elements
+var faIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x0000005b, 0x0000007a,
 	0x0000009e, 0x000000fe, 0x00000171, 0x000001a3,
@@ -1590,7 +1622,10 @@ var faIndex = []uint32{ // 304 elements
 	0x00001a09, 0x00001a09, 0x00001a09, 0x00001a09,
 	0x00001a09, 0x00001a09, 0x00001a09, 0x00001a09,
 	0x00001a09, 0x00001a09, 0x00001a09, 0x00001a09,
-} // Size: 1240 bytes
+	0x00001a09, 0x00001a09, 0x00001a09, 0x00001a09,
+	0x00001a09, 0x00001a09, 0x00001a09, 0x00001a09,
+	0x00001a09,
+} // Size: 1276 bytes
 
 const faData string = "" + // Size: 6665 bytes
 	"\x02خطا\x02(بدون ورودیی): سرویس مدیریت را ارتقا و نصب کنید\x02استفاده: %" +
@@ -1664,7 +1699,7 @@ const faData string = "" + // Size: 6665 bytes
 	"\x02کلید برای بخش [Interface] نامعتبر است\x02نسخه پروتکل باید 1 باشد\x02" +
 	"کلید برای بخش طرفین نامعتبر است\x02&درباره AmneziaWG…"
 
-var fiIndex = []uint32{ // 304 elements
+var fiIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x00000056, 0x0000006f,
 	0x00000085, 0x000000ea, 0x00000133, 0x0000016b,
@@ -1751,7 +1786,10 @@ var fiIndex = []uint32{ // 304 elements
 	0x000012bc, 0x000012bc, 0x000012bc, 0x000012bc,
 	0x000012bc, 0x000012bc, 0x000012bc, 0x000012bc,
 	0x000012bc, 0x000012bc, 0x000012bc, 0x000012bc,
-} // Size: 1240 bytes
+	0x000012bc, 0x000012bc, 0x000012bc, 0x000012bc,
+	0x000012bc, 0x000012bc, 0x000012bc, 0x000012bc,
+	0x000012bc,
+} // Size: 1276 bytes
 
 const fiData string = "" + // Size: 4796 bytes
 	"\x02Virhe\x02(ei määrityksiä): suorita järjestelmäoikeuksilla ja asenna " +
@@ -1831,7 +1869,7 @@ const fiData string = "" + // Size: 4796 bytes
 	"n version pitää olla 1\x02Virheellinen avain osapuoli-osiossa\x02Tietoja" +
 	" &AmneziaWGista…"
 
-var frIndex = []uint32{ // 304 elements
+var frIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000046, 0x00000063,
 	0x00000083, 0x000000cb, 0x00000112, 0x0000014b,
@@ -1918,7 +1956,10 @@ var frIndex = []uint32{ // 304 elements
 	0x00001716, 0x00001716, 0x00001716, 0x00001716,
 	0x00001716, 0x00001716, 0x00001716, 0x00001716,
 	0x00001716, 0x00001716, 0x00001716, 0x00001716,
-} // Size: 1240 bytes
+	0x00001716, 0x00001716, 0x00001716, 0x00001716,
+	0x00001716, 0x00001716, 0x00001716, 0x00001716,
+	0x00001716,
+} // Size: 1276 bytes
 
 const frData string = "" + // Size: 5910 bytes
 	"\x02Erreur\x02(sans argument) : élever et installer service du gestionna" +
@@ -2014,7 +2055,7 @@ const frData string = "" + // Size: 5910 bytes
 	"\x02Version du protocole doit être 1\x02Clé non valide pour la section d" +
 	"'homologue\x02&À propos AmneziaWG…"
 
-var idIndex = []uint32{ // 304 elements
+var idIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000a, 0x00000047, 0x00000062,
 	0x00000074, 0x000000bf, 0x000000fe, 0x0000012f,
@@ -2101,7 +2142,10 @@ var idIndex = []uint32{ // 304 elements
 	0x00000990, 0x00000990, 0x00000990, 0x00000990,
 	0x00000990, 0x00000990, 0x00000990, 0x00000990,
 	0x00000990, 0x00000990, 0x00000990, 0x00000990,
-} // Size: 1240 bytes
+	0x00000990, 0x00000990, 0x00000990, 0x00000990,
+	0x00000990, 0x00000990, 0x00000990, 0x00000990,
+	0x00000990,
+} // Size: 1276 bytes
 
 const idData string = "" + // Size: 2448 bytes
 	"\x02Kesalahan\x02(tidak ada argumen): naikkan akses dan instal servis ma" +
@@ -2145,7 +2189,7 @@ const idData string = "" + // Size: 2448 bytes
 	"ak valid pada bagian [Interface]\x02Versi protokol harus 1\x02Kunci tida" +
 	"k valid pada bagian [Peer]\x02&Tentang AmneziaWG…"
 
-var itIndex = []uint32{ // 304 elements
+var itIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000044, 0x0000005d,
 	0x00000075, 0x000000bd, 0x00000101, 0x0000013a,
@@ -2232,7 +2276,10 @@ var itIndex = []uint32{ // 304 elements
 	0x0000155d, 0x0000155d, 0x0000155d, 0x0000155d,
 	0x0000155d, 0x0000155d, 0x0000155d, 0x0000155d,
 	0x0000155d, 0x0000155d, 0x0000155d, 0x0000155d,
-} // Size: 1240 bytes
+	0x0000155d, 0x0000155d, 0x0000155d, 0x0000155d,
+	0x0000155d, 0x0000155d, 0x0000155d, 0x0000155d,
+	0x0000155d,
+} // Size: 1276 bytes
 
 const itData string = "" + // Size: 5469 bytes
 	"\x02Errore\x02(nessun argomento): eleva e installa il servizio di gestio" +
@@ -2324,7 +2371,7 @@ const itData string = "" + // Size: 5469 bytes
 	"lo deve essere 1\x02Chiave non valida per la sezione peer\x02Inform&azio" +
 	"ni su AmneziaWG…"
 
-var jaIndex = []uint32{ // 304 elements
+var jaIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000a, 0x0000005b, 0x00000075,
 	0x0000009a, 0x000000e6, 0x00000140, 0x0000017e,
@@ -2411,7 +2458,10 @@ var jaIndex = []uint32{ // 304 elements
 	0x00001885, 0x00001885, 0x00001885, 0x00001885,
 	0x00001885, 0x00001885, 0x00001885, 0x00001885,
 	0x00001885, 0x00001885, 0x00001885, 0x00001885,
-} // Size: 1240 bytes
+	0x00001885, 0x00001885, 0x00001885, 0x00001885,
+	0x00001885, 0x00001885, 0x00001885, 0x00001885,
+	0x00001885,
+} // Size: 1276 bytes
 
 const jaData string = "" + // Size: 6277 bytes
 	"\x02エラー\x02(引数なし): 管理者権限でmanagerサービスをインストールする\x02使い方: %[1]s [\x0a%[2]s]" +
@@ -2467,7 +2517,7 @@ const jaData string = "" + // Size: 6277 bytes
 	"Interface セクションのキー項目\x02プロトコルバージョンは 1 でなければなりません\x02無効な Peer セクションのキー項目" +
 	"\x02AmneziaWGについて…(&A)"
 
-var koIndex = []uint32{ // 304 elements
+var koIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x0000003e, 0x00000055,
 	0x0000006d, 0x000000b6, 0x00000103, 0x00000137,
@@ -2554,7 +2604,10 @@ var koIndex = []uint32{ // 304 elements
 	0x0000155e, 0x0000155e, 0x0000155e, 0x0000155e,
 	0x0000155e, 0x0000155e, 0x0000155e, 0x0000155e,
 	0x0000155e, 0x0000155e, 0x0000155e, 0x0000155e,
-} // Size: 1240 bytes
+	0x0000155e, 0x0000155e, 0x0000155e, 0x0000155e,
+	0x0000155e, 0x0000155e, 0x0000155e, 0x0000155e,
+	0x0000155e,
+} // Size: 1276 bytes
 
 const koData string = "" + // Size: 5470 bytes
 	"\x02오류\x02(인수 없음): 관리자 서비스 상승 및 설치\x02사용: %[1]s [\x0a%[2]s]\x02커맨드 라인 옵션" +
@@ -2608,7 +2661,7 @@ const koData string = "" + // Size: 5470 bytes
 	"정되지 않음]\x02모든 피어에는 공개 키가 있어야 함\x02구성을 가져오는 중 오류가 발생\x02인터페이스 섹션의 키가 잘못" +
 	"됨\x02프로토콜 버전은 1이어야 합니다.\x02피어 섹션의 키가 잘못됨\x02&AmneziaWG에 관하여…"
 
-var nlIndex = []uint32{ // 304 elements
+var nlIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000c, 0x0000004f, 0x0000006d,
 	0x00000084, 0x000000c7, 0x0000010a, 0x00000139,
@@ -2695,7 +2748,10 @@ var nlIndex = []uint32{ // 304 elements
 	0x000013da, 0x000013da, 0x000013da, 0x000013da,
 	0x000013da, 0x000013da, 0x000013da, 0x000013da,
 	0x000013da, 0x000013da, 0x000013da, 0x000013da,
-} // Size: 1240 bytes
+	0x000013da, 0x000013da, 0x000013da, 0x000013da,
+	0x000013da, 0x000013da, 0x000013da, 0x000013da,
+	0x000013da,
+} // Size: 1276 bytes
 
 const nlData string = "" + // Size: 5082 bytes
 	"\x02Foutmelding\x02(geen argumenten): Verhoog rechten en installeer behe" +
@@ -2781,7 +2837,7 @@ const nlData string = "" + // Size: 5082 bytes
 	"sleutel voor interface-gedeelte\x02Protocol-versie moet 1 zijn\x02Ongeld" +
 	"ige sleutel voor peer-gedeelte\x02Over &AmneziaWG…"
 
-var pa_INIndex = []uint32{ // 304 elements
+var pa_INIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000010, 0x00000010, 0x00000030,
 	0x0000005d, 0x000000ea, 0x0000017f, 0x000001e6,
@@ -2868,7 +2924,10 @@ var pa_INIndex = []uint32{ // 304 elements
 	0x00002152, 0x00002152, 0x00002152, 0x00002152,
 	0x00002152, 0x00002152, 0x00002152, 0x00002152,
 	0x00002152, 0x00002152, 0x00002152, 0x00002152,
-} // Size: 1240 bytes
+	0x00002152, 0x00002152, 0x00002152, 0x00002152,
+	0x00002152, 0x00002152, 0x00002152, 0x00002152,
+	0x00002152,
+} // Size: 1276 bytes
 
 const pa_INData string = "" + // Size: 8530 bytes
 	"\x02ਗ਼ਲਤੀ\x02ਵਰਤੋਂ: %[1]s [\x0a%[2]s]\x02ਕਮਾਂਡ ਲਾਈਨ ਚੋਣਾਂ\x02ਪਤਾ ਲਗਾਉਣ ਲ" +
@@ -2936,7 +2995,7 @@ const pa_INData string = "" + // Size: 8530 bytes
 	"ਦਾ ਹੈ: %[1]v\x02ਇੱਕ ਕਤਾਰ ਵਿੱਚ ਦੋ ਕੌਮੇ ਹਨ\x02ਟਨਲ ਦਾ ਨਾਂ ਠੀਕ ਨਹੀਂ ਹੈ\x02" +
 	"ਭਾਗ ਵਿੱਚ ਲਾਈਨ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ\x02ਵਾਇਰਗਾਰਡ ਬਾਰੇ(&A)…"
 
-var plIndex = []uint32{ // 304 elements
+var plIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x0000004f, 0x00000067,
 	0x0000007e, 0x000000cc, 0x00000108, 0x0000013f,
@@ -3023,7 +3082,10 @@ var plIndex = []uint32{ // 304 elements
 	0x00001745, 0x00001745, 0x00001745, 0x00001745,
 	0x00001745, 0x00001745, 0x00001745, 0x00001745,
 	0x00001745, 0x00001745, 0x00001745, 0x00001745,
-} // Size: 1240 bytes
+	0x00001745, 0x00001745, 0x00001745, 0x00001745,
+	0x00001745, 0x00001745, 0x00001745, 0x00001745,
+	0x00001745,
+} // Size: 1276 bytes
 
 const plData string = "" + // Size: 5957 bytes
 	"\x02Błąd\x02(brak argumentu): Podnieś uprawnienia i zainstaluj usługę me" +
@@ -3121,7 +3183,7 @@ const plData string = "" + // Size: 5957 bytes
 	"ja protokołu musi być 1\x02Nieprawidłowy klucz dla sekcji peer\x02&Infor" +
 	"macje o AmneziaWG…"
 
-var pt_BRIndex = []uint32{ // 304 elements
+var pt_BRIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000005, 0x0000003f, 0x00000053,
 	0x00000070, 0x000000c2, 0x00000102, 0x0000013c,
@@ -3208,7 +3270,10 @@ var pt_BRIndex = []uint32{ // 304 elements
 	0x00001565, 0x00001565, 0x00001565, 0x00001565,
 	0x00001565, 0x00001565, 0x00001565, 0x00001565,
 	0x00001565, 0x00001565, 0x00001565, 0x00001565,
-} // Size: 1240 bytes
+	0x00001565, 0x00001565, 0x00001565, 0x00001565,
+	0x00001565, 0x00001565, 0x00001565, 0x00001565,
+	0x00001565,
+} // Size: 1276 bytes
 
 const pt_BRData string = "" + // Size: 5477 bytes
 	"\x02Erro\x02(sem argumento): elevar e instalar o serviço gerenciador\x02" +
@@ -3297,7 +3362,7 @@ const pt_BRData string = "" + // Size: 5477 bytes
 	"a seção da interface\x02A versão do protocolo deve ser 1\x02Chave inváli" +
 	"da para a seção do par\x02Sobre o &AmneziaWG…"
 
-var roIndex = []uint32{ // 304 elements
+var roIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x0000005d, 0x00000077,
 	0x00000092, 0x000000d1, 0x0000011a, 0x0000014e,
@@ -3384,7 +3449,10 @@ var roIndex = []uint32{ // 304 elements
 	0x00001713, 0x00001713, 0x00001713, 0x00001713,
 	0x00001713, 0x00001713, 0x00001713, 0x00001713,
 	0x00001713, 0x00001713, 0x00001713, 0x00001713,
-} // Size: 1240 bytes
+	0x00001713, 0x00001713, 0x00001713, 0x00001713,
+	0x00001713, 0x00001713, 0x00001713, 0x00001713,
+	0x00001713,
+} // Size: 1276 bytes
 
 const roData string = "" + // Size: 5907 bytes
 	"\x02Eroare\x02(fără argument): obținere drept administrativ și instalare" +
@@ -3481,7 +3549,7 @@ const roData string = "" + // Size: 5907 bytes
 	"protocol trebuie să fie 1\x02Cheie invalidă pentru secțiunea perechii" +
 	"\x02&Despre AmneziaWG…"
 
-var ruIndex = []uint32{ // 304 elements
+var ruIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000d, 0x000000a9, 0x000000d4,
 	0x00000107, 0x00000166, 0x000001c9, 0x00000220,
@@ -3568,9 +3636,12 @@ var ruIndex = []uint32{ // 304 elements
 	0x0000246e, 0x0000246e, 0x0000246e, 0x0000246e,
 	0x0000246e, 0x0000246e, 0x0000246e, 0x000024e9,
 	0x00002552, 0x00002552, 0x00002552, 0x00002552,
-} // Size: 1240 bytes
+	0x0000256c, 0x0000257d, 0x000025a0, 0x00002604,
+	0x00002662, 0x000026c1, 0x00002701, 0x00002750,
+	0x0000279f,
+} // Size: 1276 bytes
 
-const ruData string = "" + // Size: 9554 bytes
+const ruData string = "" + // Size: 10143 bytes
 	"\x02Ошибка\x02(нет аргумента): получить права администратора и установит" +
 	"ь административную службу\x02Использование: %[1]s [\x0a%[2]s]\x02Параме" +
 	"тры командной строки\x02Ошибка определения или процесс работает как WOW" +
@@ -3663,9 +3734,14 @@ const ruData string = "" + // Size: 9554 bytes
 	"и конфигурации\x02Неверный ключ для секции интерфейса\x02Версия протоко" +
 	"ла должна быть 1\x02Недействительный ключ для секции пира\x02&О Amnezia" +
 	"WG…\x02Убедитесь, что вы получили файл конфигурации в надёжном источнике" +
-	".\x02Официальные сервисы Amnezia доступны только на сайте amnezia.org."
+	".\x02Официальные сервисы Amnezia доступны только на сайте amnezia.org." +
+	"\x02Ретрансляция:\x02Включена\x02Путь ретрансляции:\x02Укажите не более " +
+	"64 байт парами шестнадцатеричных цифр\x02Укажите 32-байтный ключ в станд" +
+	"артной кодировке Base64\x02Укажите 32-байтный ключ в шестнадцатеричном " +
+	"формате\x02Повторяющийся публичный ключ пира\x02Неактивна, пока не зада" +
+	"н ключ ретрансляции\x02Неактивна, пока не задан путь ретрансляции"
 
-var si_LKIndex = []uint32{ // 304 elements
+var si_LKIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000013, 0x000000a9, 0x000000cc,
 	0x000000fc, 0x00000197, 0x00000223, 0x00000293,
@@ -3752,7 +3828,10 @@ var si_LKIndex = []uint32{ // 304 elements
 	0x00002b64, 0x00002b64, 0x00002b64, 0x00002b64,
 	0x00002b64, 0x00002b64, 0x00002b64, 0x00002b64,
 	0x00002b64, 0x00002b64, 0x00002b64, 0x00002b64,
-} // Size: 1240 bytes
+	0x00002b64, 0x00002b64, 0x00002b64, 0x00002b64,
+	0x00002b64, 0x00002b64, 0x00002b64, 0x00002b64,
+	0x00002b64,
+} // Size: 1276 bytes
 
 const si_LKData string = "" + // Size: 11108 bytes
 	"\x02දෝෂයකි\x02(තර්කයක් නැත): කළමනාකරු සේවාව ඉහළ නැංවීම සහ ස්ථාපනය කිරීම" +
@@ -3838,7 +3917,7 @@ const si_LKData string = "" + // Size: 11108 bytes
 	"\x02කෙටුම්පතෙහි අනු. 1 විය යුතුය\x02සම වයසේ කොටස සඳහා වලංගු නොවන යතුරක්" +
 	"\x02&වයර්ගාඩ් ගැන…"
 
-var skIndex = []uint32{ // 304 elements
+var skIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x0000005e, 0x00000078,
 	0x00000097, 0x000000d1, 0x0000011e, 0x00000156,
@@ -3925,7 +4004,10 @@ var skIndex = []uint32{ // 304 elements
 	0x000017b4, 0x000017b4, 0x000017b4, 0x000017b4,
 	0x000017b4, 0x000017b4, 0x000017b4, 0x000017b4,
 	0x000017b4, 0x000017b4, 0x000017b4, 0x000017b4,
-} // Size: 1240 bytes
+	0x000017b4, 0x000017b4, 0x000017b4, 0x000017b4,
+	0x000017b4, 0x000017b4, 0x000017b4, 0x000017b4,
+	0x000017b4,
+} // Size: 1276 bytes
 
 const skData string = "" + // Size: 6068 bytes
 	"\x02Chyba\x02(bez argumentu): získať administrátorské práva a nainštalov" +
@@ -4022,7 +4104,7 @@ const skData string = "" + // Size: 6068 bytes
 	"hrania\x02Verzia protokolu musí byť 1\x02Neplatný kľúč peer sekcie\x02&O" +
 	" AmneziaWG…"
 
-var slIndex = []uint32{ // 304 elements
+var slIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000058, 0x00000070,
 	0x00000089, 0x000000c1, 0x00000111, 0x00000148,
@@ -4109,7 +4191,10 @@ var slIndex = []uint32{ // 304 elements
 	0x000015d7, 0x000015d7, 0x000015d7, 0x000015d7,
 	0x000015d7, 0x000015d7, 0x000015d7, 0x000015d7,
 	0x000015d7, 0x000015d7, 0x000015d7, 0x000015d7,
-} // Size: 1240 bytes
+	0x000015d7, 0x000015d7, 0x000015d7, 0x000015d7,
+	0x000015d7, 0x000015d7, 0x000015d7, 0x000015d7,
+	0x000015d7,
+} // Size: 1276 bytes
 
 const slData string = "" + // Size: 5591 bytes
 	"\x02Napaka\x02(brez argumenta): povzdigni na skrbniške pravice in namest" +
@@ -4204,7 +4289,7 @@ const slData string = "" + // Size: 5591 bytes
 	"Napačen ključ za odsek vmesnika\x02Verzija protokola mora biti 1\x02Napa" +
 	"čen ključ za odsek vrstnika\x02O &AmneziaWGu\u00a0…"
 
-var sv_SEIndex = []uint32{ // 304 elements
+var sv_SEIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000004, 0x0000003c, 0x00000058,
 	0x0000006f, 0x000000af, 0x000000f7, 0x0000012f,
@@ -4291,7 +4376,10 @@ var sv_SEIndex = []uint32{ // 304 elements
 	0x000013d8, 0x000013d8, 0x000013d8, 0x000013d8,
 	0x000013d8, 0x000013d8, 0x000013d8, 0x000013d8,
 	0x000013d8, 0x000013d8, 0x000013d8, 0x000013d8,
-} // Size: 1240 bytes
+	0x000013d8, 0x000013d8, 0x000013d8, 0x000013d8,
+	0x000013d8, 0x000013d8, 0x000013d8, 0x000013d8,
+	0x000013d8,
+} // Size: 1276 bytes
 
 const sv_SEData string = "" + // Size: 5080 bytes
 	"\x02Fel\x02(inget argument): höj och installera hanterartjänsten\x02Anvä" +
@@ -4376,7 +4464,7 @@ const sv_SEData string = "" + // Size: 5080 bytes
 	"ssnittsavsnitt\x02Protokollversion måste vara 1\x02Ogiltig nyckel för pe" +
 	"er-avsnitt\x02Om &AmneziaWG…"
 
-var trIndex = []uint32{ // 304 elements
+var trIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000005, 0x00000053, 0x0000006d,
 	0x00000089, 0x000000cd, 0x00000112, 0x0000013d,
@@ -4463,7 +4551,10 @@ var trIndex = []uint32{ // 304 elements
 	0x000014b7, 0x000014b7, 0x000014b7, 0x000014b7,
 	0x000014b7, 0x000014b7, 0x000014b7, 0x000014b7,
 	0x000014b7, 0x000014b7, 0x000014b7, 0x000014b7,
-} // Size: 1240 bytes
+	0x000014b7, 0x000014b7, 0x000014b7, 0x000014b7,
+	0x000014b7, 0x000014b7, 0x000014b7, 0x000014b7,
+	0x000014b7,
+} // Size: 1276 bytes
 
 const trData string = "" + // Size: 5303 bytes
 	"\x02Hata\x02(parametre belirtilmediyse): gerekli izinleri al ve yönetim " +
@@ -4547,7 +4638,7 @@ const trData string = "" + // Size: 5303 bytes
 	"bölümünde geçersiz anahtar\x02Protokol sürümü 1 olmalıdır\x02Eş bölümünd" +
 	"e geçersiz anahtar\x02&AmneziaWG hakkında…"
 
-var ukIndex = []uint32{ // 304 elements
+var ukIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000f, 0x0000008e, 0x000000b7,
 	0x000000ea, 0x00000144, 0x000001c2, 0x0000021b,
@@ -4634,7 +4725,10 @@ var ukIndex = []uint32{ // 304 elements
 	0x0000232f, 0x0000232f, 0x0000232f, 0x0000232f,
 	0x0000232f, 0x0000232f, 0x0000232f, 0x0000232f,
 	0x0000232f, 0x0000232f, 0x0000232f, 0x0000232f,
-} // Size: 1240 bytes
+	0x0000232f, 0x0000232f, 0x0000232f, 0x0000232f,
+	0x0000232f, 0x0000232f, 0x0000232f, 0x0000232f,
+	0x0000232f,
+} // Size: 1276 bytes
 
 const ukData string = "" + // Size: 9007 bytes
 	"\x02Помилка\x02(немає аргумента): отримати права аднімістратора і встано" +
@@ -4728,7 +4822,7 @@ const ukData string = "" + // Size: 9007 bytes
 	"лу інтерфейсу\x02Версія протоколу повинна бути 1\x02Хибний ключ для [Pe" +
 	"er] розділу\x02Про &AmneziaWG…"
 
-var viIndex = []uint32{ // 304 elements
+var viIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000006, 0x00000006, 0x00000022,
 	0x0000003b, 0x0000003b, 0x0000003b, 0x0000003b,
@@ -4815,7 +4909,10 @@ var viIndex = []uint32{ // 304 elements
 	0x000003aa, 0x000003aa, 0x000003aa, 0x000003aa,
 	0x000003aa, 0x000003aa, 0x000003aa, 0x000003aa,
 	0x000003aa, 0x000003aa, 0x000003aa, 0x000003aa,
-} // Size: 1240 bytes
+	0x000003aa, 0x000003aa, 0x000003aa, 0x000003aa,
+	0x000003aa, 0x000003aa, 0x000003aa, 0x000003aa,
+	0x000003aa,
+} // Size: 1276 bytes
 
 const viData string = "" + // Size: 938 bytes
 	"\x02Lỗi\x02Sử dụng: %[1]s [\x0a%[2]s]\x02Tùy chọn dòng lệnh\x02,\x02," +
@@ -4834,7 +4931,7 @@ const viData string = "" + // Size: 938 bytes
 	"ệ: %[1]v\x02Tên VPN không hợp lệ\x02Ko có Chỉ định\x02Lỗi khi lưu cấu " +
 	"hình"
 
-var zh_CNIndex = []uint32{ // 304 elements
+var zh_CNIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000030, 0x00000047,
 	0x00000057, 0x0000008b, 0x000000c9, 0x000000ef,
@@ -4921,7 +5018,10 @@ var zh_CNIndex = []uint32{ // 304 elements
 	0x00001033, 0x00001033, 0x00001033, 0x00001033,
 	0x00001033, 0x00001033, 0x00001033, 0x00001033,
 	0x00001033, 0x00001033, 0x00001033, 0x00001033,
-} // Size: 1240 bytes
+	0x00001033, 0x00001033, 0x00001033, 0x00001033,
+	0x00001033, 0x00001033, 0x00001033, 0x00001033,
+	0x00001033,
+} // Size: 1276 bytes
 
 const zh_CNData string = "" + // Size: 4147 bytes
 	"\x02错误\x02(无参数): 提升并安装管理服务\x02用法: %[1]s [\x0a%[2]s]\x02命令行选项\x02无法确定该进程是" +
@@ -4966,7 +5066,7 @@ const zh_CNData string = "" + // Size: 4147 bytes
 	"face] 段落中的该键无效\x02[Peer] 段落中的该键无效\x02接口必须有一个私钥\x02[未指定]\x02每个节点都必须指定公钥" +
 	"\x02获取配置时出错\x02接口段落的键无效\x02协议版本必须为 1\x02节点段落的键无效\x02关于 AmneziaWG… (&A)"
 
-var zh_TWIndex = []uint32{ // 304 elements
+var zh_TWIndex = []uint32{ // 313 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000007, 0x00000037, 0x00000056,
 	0x00000066, 0x000000a4, 0x000000df, 0x00000110,
@@ -5053,7 +5153,10 @@ var zh_TWIndex = []uint32{ // 304 elements
 	0x000010dd, 0x000010dd, 0x000010dd, 0x000010dd,
 	0x000010dd, 0x000010dd, 0x000010dd, 0x000010dd,
 	0x000010dd, 0x000010dd, 0x000010dd, 0x000010dd,
-} // Size: 1240 bytes
+	0x000010dd, 0x000010dd, 0x000010dd, 0x000010dd,
+	0x000010dd, 0x000010dd, 0x000010dd, 0x000010dd,
+	0x000010dd,
+} // Size: 1276 bytes
 
 const zh_TWData string = "" + // Size: 4317 bytes
 	"\x02錯誤\x02(無參數)：提升權限並安裝管理服務\x02使用方法： %[1]s [\x0a%[2]s]\x02命令列選項\x02無法確定該" +
@@ -5100,4 +5203,4 @@ const zh_TWData string = "" + // Size: 4317 bytes
 	"nterface 中必須要有一把私鑰\x02[未指定]\x02每個 Peer 都必須要有公鑰\x02讀取設定時發生錯誤\x02Interface" +
 	" 中的金鑰無效\x02協定版本必須為 1\x02Peer 中的金鑰無效\x02關於 AmneziaWG (&A)"
 
-	// Total table size 201043 bytes (196KiB); checksum: 99D565D6
+	// Total table size 202889 bytes (198KiB); checksum: 9008D69D

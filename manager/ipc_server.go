@@ -87,7 +87,12 @@ func (s *ManagerService) RuntimeConfig(tunnelName string) (*conf.Config, error) 
 }
 
 func (s *ManagerService) Start(tunnelName string) error {
-	c, err := conf.LoadFromName(tunnelName)
+	// Validate the service configuration before stopping intersecting tunnels.
+	path, err := (&conf.Config{Name: tunnelName}).Path()
+	if err != nil {
+		return err
+	}
+	c, err := conf.LoadFromPath(path)
 	if err != nil {
 		return err
 	}
@@ -128,10 +133,6 @@ func (s *ManagerService) Start(tunnelName string) error {
 		}
 	}()
 	// After the stop process has begun, but before it's finished, we install the new one.
-	path, err := c.Path()
-	if err != nil {
-		return err
-	}
 	return InstallTunnel(path)
 }
 
