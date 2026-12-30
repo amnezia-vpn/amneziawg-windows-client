@@ -191,13 +191,44 @@ func UninstallTunnel(name string) error {
 	if err != nil {
 		return err
 	}
-	service.Control(svc.Stop)
+	_, stopErr := service.Control(svc.Stop)
 	err = service.Delete()
 	err2 := service.Close()
+	if stopErr == windows.ERROR_SERVICE_CANNOT_ACCEPT_CTRL {
+		go stopTunnelAfterStart(name, serviceName)
+	}
 	if err != nil && err != windows.ERROR_SERVICE_MARKED_FOR_DELETE {
 		return err
 	}
 	return err2
+}
+
+// stopTunnelAfterStart stops a tunnel service that was uninstalled while it was still starting.
+// Such a service refuses the stop control, and would otherwise finish starting and keep running,
+// even though it is already marked for deletion.
+func stopTunnelAfterStart(name, serviceName string) {
+	m, err := serviceManager()
+	if err != nil {
+		return
+	}
+	for deadline := time.Now().Add(time.Minute); time.Now().Before(deadline); time.Sleep(time.Second / 5) {
+		service, err := m.OpenService(serviceName)
+		if err != nil {
+			return
+		}
+		config, err := service.Config()
+		if err == nil && config.StartType != windows.SERVICE_DISABLED {
+			// The tunnel has been installed again in the meantime.
+			service.Close()
+			return
+		}
+		_, err = service.Control(svc.Stop)
+		service.Close()
+		if err != windows.ERROR_SERVICE_CANNOT_ACCEPT_CTRL {
+			return
+		}
+	}
+	log.Printf("[%s] Tunnel service did not accept stop control in time", name)
 }
 
 func changeTunnelServiceConfigFilePath(name, oldPath, newPath string) {
